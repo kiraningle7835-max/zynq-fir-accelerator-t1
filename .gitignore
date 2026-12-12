@@ -1,0 +1,16 @@
+# build outputs
+build/
+__pycache__/
+*.o
+*.exe
+sw/test_fir_ref
+
+# Vivado and Vitis generated folders (keep only the sources)
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.ip_user_files/
+*.hw/
+*.jou
+*.log
