@@ -1,0 +1,143 @@
+
+=== golden model self-test ===
+rounding examples ok
+all-zeros ok
+impulse ok
+saturation ok
+worst-case 36-bit sum ok (a 32-bit sum would give the wrong answer, 0)
+max-positive sum beyond 32 bits ok
+all golden model tests passed
+
+=== generate vectors ===
+zeros          1 block(s):     0 output(s) at the 16-bit limit,     0 sum(s) beyond 32 bits
+impulse        1 block(s):     0 output(s) at the 16-bit limit,     0 sum(s) beyond 32 bits
+saturate       2 block(s):   510 output(s) at the 16-bit limit,   508 sum(s) beyond 32 bits
+alternating    1 block(s):   255 output(s) at the 16-bit limit,   254 sum(s) beyond 32 bits
+worstcase      4 block(s):  1021 output(s) at the 16-bit limit,  1017 sum(s) beyond 32 bits
+random       100 block(s):  3055 output(s) at the 16-bit limit,   766 sum(s) beyond 32 bits
+done. files are in: /tmp/claude-0/-home-claude/6b1b65d8-4dc7-5d05-b954-26fd2047058a/scratchpad/t/vectors
+
+=== independent vector check (numpy) ===
+zeros          1 block(s): OK, 0 sum(s) beyond 32 bits
+impulse        1 block(s): OK, 0 sum(s) beyond 32 bits
+saturate       2 block(s): OK, 508 sum(s) beyond 32 bits
+alternating    1 block(s): OK, 254 sum(s) beyond 32 bits
+worstcase      4 block(s): OK, 1017 sum(s) beyond 32 bits
+random       100 block(s): OK, 766 sum(s) beyond 32 bits
+ALL VECTOR CHECKS PASS
+
+=== register map cross-check ===
+register    document    driver       rtl
+CTRL           0x000     0x000     0x000  ok
+STATUS         0x004     0x004     0x004  ok
+N_SAMPLES      0x008     0x008     0x008  ok
+ID             0x00C     0x00C     0x00C  ok
+COEF           0x010     0x010     0x010  ok
+CYCLES         0x050     0x050     0x050  ok
+IN_BUF         0x400     0x400     0x400  ok
+OUT_BUF        0x800     0x800     0x800  ok
+COEF[15] offset (document end of range)    document 0x04C  expected 0x04C  ok
+IN_BUF last word                           document 0x7FC  expected 0x7FC  ok
+OUT_BUF last word                          document 0xBFC  expected 0xBFC  ok
+ID value: {'document': '0xF1A00100', 'driver': '0xF1A00100', 'rtl': '0xF1A00100'} ok
+N_SAMPLES reset value: document 256, rtl 256 ok
+REGISTER MAP CONSISTENT
+
+=== C reference vs vectors ===
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+ALL SETS PASS
+
+=== driver vs C model of the IP ===
+init: PASS
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+argument checks: PASS
+timeout: PASS
+busy handling: PASS
+one fir_run of 256 samples: 258 writes + 263 reads (the reads include the status polls)
+transaction count: PASS
+ALL DRIVER TESTS PASS (C model)
+
+=== driver and board port compile (strict warnings) ===
+
+=== RTL lint (Verilator -Wall) ===
+
+=== engine testbench (iverilog) ===
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+short block N=1  : PASS (cycles = 9)
+short block N=5  : PASS (cycles = 13)
+short block N=100: PASS (cycles = 108)
+short block N=256: PASS (cycles = 264)
+start while busy: PASS (ignored)
+ALL TESTS PASS
+tb/tb_fir_engine.sv:196: $finish called at 297840000 (1ps)
+
+=== IP testbench, random stalls (iverilog) ===
+2 COEF sign extension: PASS
+3 N_SAMPLES range: PASS
+4 unused offsets and strobes: PASS
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+6 short blocks: PASS
+7 start while busy: PASS
+8 writes while busy: PASS
+9 soft reset: PASS
+10 status read racing a start: PASS
+ALL TESTS PASS (RANDOM_STALLS=1)
+tb/tb_fir_ip.sv:454: $finish called at 4941090000 (1ps)
+
+=== IP testbench, back to back (iverilog) ===
+10 status read racing a start: PASS
+ALL TESTS PASS (RANDOM_STALLS=0)
+tb/tb_fir_ip.sv:454: $finish called at 2818900000 (1ps)
+
+=== unmodified driver on the real RTL (Verilator) ===
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+short blocks (N = 1, 5, 100): PASS
+error handling: PASS
+
+Cost of one fir_run, N = 256 (RTL, ideal AXI4-Lite master, cycle counts):
+  hardware compute (CYCLES register): 264 clocks
+  bus transactions: 258 writes + 347 reads (reads include the status polls)
+  end-to-end bus clocks, whole fir_run: 1812 clocks
+  data-movement share of the end-to-end time: 85 %
+
+ALL DRIVER-ON-RTL TESTS PASS
+
+=================== SUMMARY ===================
+PASS   golden model self-test
+PASS   generate vectors
+PASS   independent vector check (numpy)
+PASS   register map cross-check
+PASS   C reference vs vectors
+PASS   driver vs C model of the IP
+PASS   driver and board port compile (strict warnings)
+PASS   RTL lint (Verilator -Wall)
+PASS   engine testbench (iverilog)
+PASS   IP testbench, random stalls (iverilog)
+PASS   IP testbench, back to back (iverilog)
+PASS   unmodified driver on the real RTL (Verilator)
+ALL CHECKS PASSED
