@@ -1,0 +1,14 @@
+run all
+       zeros   1 block(s): PASS
+     impulse   1 block(s): PASS
+    saturate   2 block(s): PASS
+ alternating   1 block(s): PASS
+   worstcase   4 block(s): PASS
+      random 100 block(s): PASS
+short block N=1  : PASS (cycles = 9)
+short block N=5  : PASS (cycles = 13)
+short block N=100: PASS (cycles = 108)
+short block N=256: PASS (cycles = 264)
+start while busy: PASS (ignored)
+ALL TESTS PASS
+$finish called at time : 297840 ns : File "C:/3dost/T1_week2_submission/tb/tb_fir_engine.sv" Line 196
