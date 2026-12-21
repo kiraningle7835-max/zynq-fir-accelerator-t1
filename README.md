@@ -1,6 +1,6 @@
 # T-1: Zynq FIR accelerator with a Vitis driver
 
-Winter Semiconductor School 2026, project T-1 (team of 2).
+Winter Semiconductor School 2026, project T-1 (team of 2).-Sai Ingle(25B3982) and Rajat Tiwari(25B3937)
 Goal: a 16-tap fixed-point FIR filter in the programmable logic of a Zynq-7000, controlled through an AXI4-Lite
 register interface, and an honest measurement of the speed-up over software.
 
@@ -42,5 +42,5 @@ Behavioral Simulation. It should print `ALL TESTS PASS`.
 
 ## Status
 
-Week 1: Day-0 check, golden model, test vectors, C reference, register map (draft v1.0), FIR engine RTL (simulated).
-Next (Week 2): AXI4-Lite slave with buffers, driver, simulation with the VIP.
+Week 1: Day-0 check, golden model, test vectors, C reference, register map (draft v1.0), FIR engine RTL (simulated).(completed)
+(Week 2): AXI4-Lite slave with buffers, driver, simulation with the VIP.(completed)
