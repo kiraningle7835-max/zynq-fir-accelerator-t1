@@ -1,0 +1,17 @@
+1 reset values: PASS
+2 COEF sign extension: PASS
+3 N_SAMPLES range: PASS
+4 unused offsets and strobes: PASS
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+6 short blocks: PASS
+7 start while busy: PASS
+8 writes while busy: PASS
+9 soft reset: PASS
+10 status read racing a start: PASS
+ALL TESTS PASS (RANDOM_STALLS=0)
+tb/tb_fir_ip.sv:454: $finish called at 2818900000 (1ps)

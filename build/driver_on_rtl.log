@@ -1,0 +1,16 @@
+zeros          1 block(s): PASS
+impulse        1 block(s): PASS
+saturate       2 block(s): PASS
+alternating    1 block(s): PASS
+worstcase      4 block(s): PASS
+random       100 block(s): PASS
+short blocks (N = 1, 5, 100): PASS
+error handling: PASS
+
+Cost of one fir_run, N = 256 (RTL, ideal AXI4-Lite master, cycle counts):
+  hardware compute (CYCLES register): 264 clocks
+  bus transactions: 258 writes + 347 reads (reads include the status polls)
+  end-to-end bus clocks, whole fir_run: 1812 clocks
+  data-movement share of the end-to-end time: 85 %
+
+ALL DRIVER-ON-RTL TESTS PASS
