@@ -13,7 +13,7 @@ The AI drafted these files in this repository, from the project document and fro
 - Documents: this file, `THIRD_PARTY.md`, the test runner
 
 ## What the humans did
--Drafted important files in the project including 'fir_engine.v','fir_ip.v',both the testbenches,etc. with the help of AI agent.
+- Drafted important files in the project including 'fir_engine.v','fir_ip.v',both the testbenches,etc. with the help of AI agent.
 - Installed Vivado and Vitis, chose a Zynq-7000 part, and built the Day-0 block design with the AXI VIP and AXI GPIO
   by hand in Vivado. Ran the Day-0 simulation and got the PASS log.[Done by Sai]
 - Compiled and ran the C reference test and other files on Windows with Visual Studio Code. Ran the engine testbench (tb_fir_engine.sv) and tb_fir_ip.sv in the Vivado simulator (xsim)on all six vector sets, the short blocks and the start-while-busy test.[Done by Rajat]
