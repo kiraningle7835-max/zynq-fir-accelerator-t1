@@ -10,7 +10,6 @@ The AI drafted these files in this repository, from the project document and fro
 
 - Python: `golden.py`, `gen_vectors.py`, `check_vectors.py`, `check_regmap.py`
 - C: the driver, the board port, the C model of the IP, the C tests, the Verilator harness
-- Verilog / SystemVerilog: `fir_engine.v`, `fir_ip.v`, both testbenches
 - Documents: this file, `THIRD_PARTY.md`, the test runner
 
 ## What the humans did
