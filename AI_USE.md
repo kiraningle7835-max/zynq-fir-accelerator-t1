@@ -11,6 +11,8 @@ The AI drafted these files in this repository, from the project document and fro
 - Python: `golden.py`, `gen_vectors.py`, `check_vectors.py`, `check_regmap.py`
 - C: the driver, the board port, the C model of the IP, the C tests, the Verilator harness
 - Documents: this file, `THIRD_PARTY.md`, the test runner
+- Week 3: the constraint files, the three Vivado Tcl scripts in `vivado/`, the 1,000-block vector set and the console summary line (all written without access to Vivado, so not yet run)
+- Documents: `regmap.md`, `fir_engine_sketch.md`, this file, `README.md`, `THIRD_PARTY.md`, the test runner
 
 ## What the humans did
 - Drafted important files in the project including 'fir_engine.v','fir_ip.v',both the testbenches,etc. with the help of AI agent.
@@ -35,6 +37,12 @@ The AI drafted these files in this repository, from the project document and fro
 7. The unmodified driver was run on the real RTL in Verilator.
 8. A Yosys run gave a rough DSP/RAM count. This is not a Vivado result.
 
+Week 3 additions: the `random1000` set (1,000 blocks) was checked by the golden model and by the independent NumPy
+check, and run through the C reference, the driver on the C model, the driver on the real RTL (Verilator), and the
+engine and IP testbenches. `tb_vip_fir.sv` was checked against the real RTL with a stand-in VIP.
+
+Not run by the AI. Following scripts are run by the humans : the Vivado Tcl scripts, timing at
+100 MHz, the real AMD VIP simulation, the bitstream. Nothing was run on a board. Results are updated in respective files.
 ## Why the coefficients were 4000 in Week 1
 
 The Week 1 vectors used coefficients up to 4000.The project handbook wording said a 32-bit accumulator, and 16 x 32767 x 4000 = 2,097,088,000 is just under
