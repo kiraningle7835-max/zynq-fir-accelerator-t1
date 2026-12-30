@@ -1,2 +1,0 @@
-fir_ip at 100 MHz, post-route: WNS = 2.721 ns, WHS = 0.118 ns -> PASS
-Open check_timing.rpt and confirm that every check reports 0 (no unconstrained paths).
