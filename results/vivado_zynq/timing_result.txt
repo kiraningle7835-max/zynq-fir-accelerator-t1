@@ -1,0 +1,1 @@
+Zynq design at 100 MHz, post-route: WNS = 2.622 ns, WHS = 0.033 ns -> PASS
