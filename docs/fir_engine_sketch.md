@@ -12,11 +12,13 @@ The delay line is cleared at the start of every block, so x[m] = 0 for m < 0.
 ## 2. Design choice: pipelined, 16 multipliers
 
 | Style | Cycles for one 256-sample block | DSP slices |
+|---|---|---|
 | Pipelined (chosen) | about 256 + pipeline depth = 264 | 16 |
 | Sequential (1 multiplier reused 16 times per sample) | about 256 x 16 = 4096 | 1 |
 
 The project requires the hardware compute to be at least 3 times faster than software. The pipelined design gives one
-output per clock once full, which is the fastest option. A Zynq-7020 has enough DSP slices for 16 multipliers.
+output per clock once full, which is the fastest option. A Zynq-7020 has enough DSP slices for 16 multipliers
+(to be confirmed from the data sheet of the exact part).
 
 ## 3. Block diagram
 
@@ -35,9 +37,9 @@ output per clock once full, which is the fastest option. A Zynq-7020 has enough 
             level 1: 16 -> 8
             level 2:  8 -> 4
             level 3:  4 -> 2
-            level 4:  2 -> 1   (32-bit sum)
+            level 4:  2 -> 1   (exact 36-bit sum)
                       |
-            add 0x4000 (rounding), shift right by 15, saturate to 16 bits
+            add 0x4000 (rounding, in 37 bits), shift right by 15, saturate to 16 bits
                       |
                       v
     Output buffer (256 x 16-bit, block RAM)
@@ -47,6 +49,7 @@ The coefficients h[0..15] come from the coefficient registers of the AXI4-Lite s
 ## 4. Pipeline stages (from input address to result written)
 
 | Stage | What happens | Clocks |
+|---|---|---|
 | 1 | Address sent, block RAM returns the sample | 1 |
 | 2 | Sample enters the delay line | 1 |
 | 3 | 16 multiplications | 1 |
@@ -68,6 +71,7 @@ A "valid" bit travels with the data through every stage, so the engine always kn
 ## 6. Interface (ports of `fir_engine`)
 
 | Port | Direction | Meaning |
+|---|---|---|
 | clk, rst_n | in | 100 MHz clock, active-low reset |
 | start | in | one-clock pulse |
 | n_samples | in | number of samples, 1 to 256 |
@@ -79,15 +83,20 @@ A "valid" bit travels with the data through every stage, so the engine always kn
 
 ## 7. Details that matter for correctness
 
-- All arithmetic is signed. The products are 32 bits. The sum is held in 32 bits.
-- The rounding add is done in 33 bits so that a sum near the 32-bit limit cannot wrap around by mistake.
-- Saturation clamps to -32768 and 32767. Shifting right by 15 is an arithmetic shift, so negative values keep their sign.
+- All arithmetic is signed. Each product is 32 bits and is at most 2^30 in size.
+- **The sum is exact (rule from the Week 1 review, regmap v1.1).** 16 products can reach 2^34, which needs 36 bits.
+  The adder tree grows one bit per level: 33, 34, 35, 36 bits. Nothing is clipped inside the engine.
+- The rounding add is done in 37 bits, so a sum at the 36-bit limit cannot wrap.
+- Saturation happens only at the output and clamps to -32768 and 32767. Shifting right by 15 is an arithmetic shift,
+  so negative values keep their sign.
+- Worst case: x = h = -32768 on all 16 taps gives a sum of 2^34, so the output must be 32767. A 32-bit accumulator
+  would wrap this to 0. The `worstcase` vector set tests exactly this.
 
-## 8. Status
+## 8. Status (Week 2)
 
-- RTL written: `rtl/fir_engine.v`.
-- Self-checking testbench: `tb/tb_fir_engine.sv`. In simulation (Icarus Verilog) the engine matches `expected.hex`
-  from the Python golden model on all five vector sets (zeros, impulse, saturate, alternating, 100 random blocks),
-  and takes 264 clocks for a 256-sample block.
-- Not yet done: synthesis (to confirm 16 DSP slices and timing at 100 MHz), the AXI4-Lite slave with the register
-  block and the two 256-word buffers (Week 2), and re-running the testbench in the Vivado simulator.
+- RTL: `rtl/fir_engine.v` (engine) and `rtl/fir_ip.v` (AXI4-Lite slave, registers, two 256-word buffers, engine).
+- Testbenches: `tb/tb_fir_engine.sv` and `tb/tb_fir_ip.sv`. Both match `expected.hex` on all six vector sets
+  (zeros, impulse, saturate, alternating, worstcase, random), and one block of 256 takes 264 clocks.
+- Run with Icarus Verilog and Verilator in the test runner (`scripts/run_tests.sh`).
+- Not yet done: running the testbenches in the Vivado simulator, synthesis and timing at 100 MHz in Vivado, the
+  Vivado block design with the packaged IP (Week 3).
