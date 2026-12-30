@@ -1,0 +1,8 @@
+**Week 01 Contribution Breakdown — Rajat Tiwari**
+GitHub account - rtdestroyer
+
+During Week 01, both team members utilized a single GitHub account for repository management, with Sai handling all file uploads. Although the commit history reflects a single uploader, the contributions were divided as follows. While Sai drafted the remaining repository files, Rajat was specifically responsible for the following components:
+
+* **`day0/tb_vip.sv`**: Verification testbench module.
+* **`vectors/`**: Complete suite of test sets (inputs, coefficients, and expected outputs) covering zeros, impulse, saturate, alternating, and random cases.
+* **`docs/fir_engine_sketch.md`**: Initial design sketch and documentation for the FIR engine.
