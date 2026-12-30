@@ -1,0 +1,30 @@
+Time resolution is 1 ps
+XilinxAXIVIP: Found at Path: tb_vip_fir.DUT.design_1_i.axi_vip_0.inst
+WARNING: 75 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.WREADY_eight_cycle_chk : XILINX_WREADY_MAX_RESET: WREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 75 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.AWREADY_eight_cycle_chk : XILINX_AWREADY_MAX_RESET: AWREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 75 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.ARREADY_eight_cycle_chk : XILINX_ARREADY_MAX_RESET: ARREADY must go low after 8 cycles following the first clock edge that ARESETn goes low--UG1037 Xilinx IP generally deasserts all VALID and READY outputs within eight cycles of reset. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 195 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.AWREADY_one_cycle_chk : XILINX_AWREADY_RESET: AWREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_AWREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 195 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.WREADY_one_cycle_chk : XILINX_WREADY_RESET: WREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_WREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+WARNING: 195 ns tb_vip_fir.DUT.design_1_i.axi_vip_0.inst.IF.ARREADY_one_cycle_chk : XILINX_ARREADY_RESET: ARREADY must be low for the first clock edge that ARESETn goes high--PG101 XILINX_ARREADY_RESET. To downgrade, use <hierarchy_path to VIP>.IF.clr_xilinx_slave_ready_check().
+[335 ns] ID register = 0xf1a00100 (FIR accelerator v1.0)
+[3762335 ns] 100 of 1000 blocks done, 25600 output words compared, 0 error(s)
+[7524335 ns] 200 of 1000 blocks done, 51200 output words compared, 0 error(s)
+[11286335 ns] 300 of 1000 blocks done, 76800 output words compared, 0 error(s)
+[15048335 ns] 400 of 1000 blocks done, 102400 output words compared, 0 error(s)
+[18810335 ns] 500 of 1000 blocks done, 128000 output words compared, 0 error(s)
+[22572335 ns] 600 of 1000 blocks done, 153600 output words compared, 0 error(s)
+[26334335 ns] 700 of 1000 blocks done, 179200 output words compared, 0 error(s)
+[30096335 ns] 800 of 1000 blocks done, 204800 output words compared, 0 error(s)
+[33858335 ns] 900 of 1000 blocks done, 230400 output words compared, 0 error(s)
+[37620335 ns] 1000 of 1000 blocks done, 256000 output words compared, 0 error(s)
+
+Correctness summary: 256000 output words read over AXI4-Lite and compared bit for bit with the golden model, 0 error(s), 0 bad block(s)
+Block compute time (CYCLES register): min 264, max 264, average 264 clock cycles per 256-sample block
+Simulated time 37620335 ns
+ALL 1000 BLOCKS BIT-EXACT PASS
+Executing Axi4 End Of Simulation checks
+$finish called at time : 37620335 ns : File "C:/3dost/T1_week3_submission/T1_week3/tb/tb_vip_fir.sv" Line 136
+The current simulation has finished. Please use 'restart' to begin a new simulation.
+$finish called at time : 37620335 ns : File "C:/3dost/T1_week3_submission/T1_week3/tb/tb_vip_fir.sv" Line 136
+INFO: Simulation Memory Usage: 8529780 KB (Peak: 8529780 KB)
+INFO: Simulation CPU Usage: 1805952 ms
