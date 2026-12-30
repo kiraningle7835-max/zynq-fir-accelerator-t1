@@ -103,7 +103,9 @@ golden model. They do not prove anything about the AXI timing of a real ARM.
 
 ## Known limits
 
-- `tb_fir_engine` and `tb_vip_fir` passed in the Vivado simulator. `tb_fir_ip` has been run in Icarus Verilog only.
+- `tb_fir_engine`, `tb_fir_ip` and `tb_vip_fir` have all passed in the Vivado simulator (xsim). Logs: `results/xsim_ip.txt`
+  (IP testbench), `results/week3_vip_1000block_console.txt` (VIP). The IP testbench log was made in Week 2 with the
+  same RTL; Week 3 only added an optional 1,000-block mode to that testbench.
 - Utilisation: see `results/vivado_timing/utilization.rpt` (the earlier Yosys estimate was only indicative).
 - `sw/board/port_board.c` is compile-checked only; nothing has run on a board.
 -  The AMD VIP simulation prints protocol-checker warnings at reset: the IP's AWREADY, WREADY and ARREADY outputs are high
